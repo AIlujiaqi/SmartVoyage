@@ -1,9 +1,11 @@
 import requests
+from config import Config
 
-url = "https://mt63yxk86n.re.qweatherapi.com/v7/weather/30d"
+config = Config()
+url = config.weather_base_url
 
 headers = {
-    'X-QW-Api-Key': '51b6688f38db41dbb381b59b3918d839',
+    'X-QW-Api-Key': config.weather_api_key,
     'Accept-Encoding': 'gzip, deflate, br'  # 对应 --compressed 选项，告知服务器支持压缩
 }
 

@@ -27,8 +27,7 @@ env = "test"
 # env = "pre_prod"
 
 
-
-#定义配置文件
+# 定义配置文件
 class Config:
 
     def __init__(self):
@@ -40,7 +39,7 @@ class Config:
         # 数据库配置
         self.host = 'localhost'
         self.user = 'root'
-        self.password = 'lu963214' # 不是root
+        self.password = 'lu963214'  # 不是root
         self.database = 'travel_rag'
 
         # 日志配置
@@ -66,41 +65,54 @@ class Config:
 
         # 天气数据源配置
         # 可选值："database"（从数据库获取） / "api"（直接从和风API获取）
-        # 使用 "api" 时，需要确保和风 API 密钥（spider_weather.py 中的 API_KEY）有效
         self.weather_source = "api"
 
+        # 和风天气 API 配置
+        self.weather_api_key = "51b6688f38db41dbb381b59b3918d839"
+        self.weather_base_url = "https://mt63yxk86n.re.qweatherapi.com/v7/weather/30d"
+        self.weather_timezone = "Asia/Shanghai"
 
-    def get_mysql_config(self,env):
-        """
-        通过不同的环境获取不同的数据库配置
-        :return:
-        """
-        if env == 'prod':
-            # 数据库配置 生产
-            self.host = 'localhost'
-            self.user = 'root'
-            self.password = 'root'
-            self.database = 'travel_rag'
-        elif env == 'dev':
-            # 数据库配置 开发
-            self.host = 'localhost1'
-            self.user = 'root1'
-            self.password = 'root1'
-            self.database = 'travel_rag'
-        elif env == 'test':
-            # 数据库配置 测试
-            self.host = 'localhost2'
-            self.user = 'root2'
-            self.password = 'root2'
-            self.database = 'travel_rag'
-        else:
-            # 数据库配置 预生产
-            self.host = 'localhost3'
-            self.user = 'root3'
-            self.password = 'root3'
-            self.database = 'travel_rag'
+        # 天气监控城市列表（城市名 -> 城市代码）
+        self.weather_city_codes = {
+            "北京": "101010100",
+            "成都": "101270101"
+        }
 
-        return self.host, self.user, self.password, self.database
+        # 天气定时更新调度时间（北京时间）
+        self.weather_schedule_time = "01:00"
+
+    #
+    # def get_mysql_config(self,env):
+    #     """
+    #     通过不同的环境获取不同的数据库配置
+    #     :return:
+    #     """
+    #     if env == 'prod':
+    #         # 数据库配置 生产
+    #         self.host = 'localhost'
+    #         self.user = 'root'
+    #         self.password = 'root'
+    #         self.database = 'travel_rag'
+    #     elif env == 'dev':
+    #         # 数据库配置 开发
+    #         self.host = 'localhost1'
+    #         self.user = 'root1'
+    #         self.password = 'root1'
+    #         self.database = 'travel_rag'
+    #     elif env == 'test':
+    #         # 数据库配置 测试
+    #         self.host = 'localhost2'
+    #         self.user = 'root2'
+    #         self.password = 'root2'
+    #         self.database = 'travel_rag'
+    #     else:
+    #         # 数据库配置 预生产
+    #         self.host = 'localhost3'
+    #         self.user = 'root3'
+    #         self.password = 'root3'
+    #         self.database = 'travel_rag'
+    #
+    #     return self.host, self.user, self.password, self.database
 
 
 if __name__ == '__main__':
